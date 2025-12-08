@@ -1,21 +1,6 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 require('dotenv').config();
 
-// --- AJOUTE CE BLOC DE DEBUG ---
-console.log("------------------------------------------------");
-console.log("TEST DE LA CLÉ API :");
-if (!process.env.GEMINI_API_KEY) {
-    console.error("❌ ERREUR : La variable GEMINI_API_KEY est vide ou introuvable !");
-} else {
-    console.log("✅ La clé est chargée et commence par :", process.env.GEMINI_API_KEY.substring(0, 6) + "...");
-}
-console.log("------------------------------------------------");
-// -------------------------------
-
-// Debug (Tu pourras l'enlever plus tard)
-console.log("------------------------------------------------");
-console.log("TEST CLÉ :", process.env.GEMINI_API_KEY ? "Chargée OK" : "Vide !");
-console.log("------------------------------------------------");
 // Initialisation de Gemini
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
