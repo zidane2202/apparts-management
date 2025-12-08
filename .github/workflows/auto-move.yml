@@ -31,12 +31,4 @@ jobs:
             --data "idList=${{ secrets.TRELLO_LIST_DONE }}" \
             --data "dueComplete=true"
 
-      # 3. On ajoute un petit commentaire automatique
-      - name: Add Comment
-        if: steps.extract.outputs.card_id != ''
-        run: |
-          curl --request POST \
-            --url "https://api.trello.com/1/cards/${{ steps.extract.outputs.card_id }}/actions/comments" \
-            --data "key=${{ secrets.TRELLO_API_KEY }}" \
-            --data "token=${{ secrets.TRELLO_TOKEN }}" \
-            --data-urlencode "text=🚀 Tâche terminée automatiquement via commit : ${{ github.event.head_commit.message }}"
+     
