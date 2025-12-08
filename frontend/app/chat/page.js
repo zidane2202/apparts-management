@@ -36,7 +36,7 @@ export default function ChatPage() {
         {chatHistory.length === 0 && (
           <div className="text-center text-gray-400 mt-10">
             <p className="mb-2 text-4xl">👋</p>
-            <p>Bonjour ! Je suis votre expert immobilier.</p>
+            <p>Bonjour! Je suis votre expert immobilier.</p>
             <p className="text-sm">Demandez-moi conseil pour votre futur logement.</p>
           </div>
         )}
