@@ -1,0 +1,35 @@
+[33mcommit e24cd456e9a84a0bac39a1642ac6bf1f644c6470[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Mon Dec 8 06:34:10 2025 +0100
+
+    git ignore
+
+[33mcommit 5365027bd06ff792e1cf39dc2f1cce8ad27ab6d1[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Mon Dec 8 06:23:29 2025 +0100
+
+    pipeline_v1
+
+[33mcommit 04a33ccd55ce188fbd82bb208a75178906291d0c[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Sun Dec 7 21:55:37 2025 +0100
+
+    feat: backend initialisation
+
+[33mcommit 4f19a27da336769a15409941d3778530e479f0a0[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Sun Dec 7 20:14:35 2025 +0100
+
+    fix: frontend initialisation
+
+[33mcommit 9ee30b253af43a8d81f0d1f3de961e59abf0cdf0[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Sun Dec 7 20:08:52 2025 +0100
+
+    frontend initialisation
+
+[33mcommit 938a59411f3a43ec959b4de89acec956ee368dae[m[33m ([m[1;31morigin/main[m[33m)[m
+Author: Zidane <pythiemorne22@gmail.com>
+Date:   Sun Dec 7 19:02:49 2025 +0100
+
+    Initial commit from Create Next App

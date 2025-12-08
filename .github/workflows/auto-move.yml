@@ -1,0 +1,41 @@
+name: Trello Auto-Move 🤖
+
+on: [push]
+
+jobs:
+  move-card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      # 1. On cherche l'ID Trello dans le message du commit
+      # Exemple de message valide : "[TRELLO-8uoW3Wju] J'ai fini le chat"
+      - name: Extract Trello Card ID
+        id: extract
+        run: |
+          MESSAGE="${{ github.event.head_commit.message }}"
+          # Regex pour capturer ce qu'il y a après TRELLO-
+          ID=$(echo "$MESSAGE" | grep -oP '(?<=\[TRELLO-)[^]]+')
+          echo "Found Card ID: $ID"
+          echo "card_id=$ID" >> $GITHUB_OUTPUT
+
+      # 2. On déplace la carte vers la colonne Terminé
+      - name: Move Card to Done
+        if: steps.extract.outputs.card_id != ''
+        run: |
+          curl --request PUT \
+            --url "https://api.trello.com/1/cards/${{ steps.extract.outputs.card_id }}" \
+            --header 'Accept: application/json' \
+            --data "key=${{ secrets.TRELLO_API_KEY }}" \
+            --data "token=${{ secrets.TRELLO_TOKEN }}" \
+            --data "idList=${{ secrets.TRELLO_LIST_DONE }}"
+
+      # 3. On ajoute un petit commentaire automatique
+      - name: Add Comment
+        if: steps.extract.outputs.card_id != ''
+        run: |
+          curl --request POST \
+            --url "https://api.trello.com/1/cards/${{ steps.extract.outputs.card_id }}/actions/comments" \
+            --data "key=${{ secrets.TRELLO_API_KEY }}" \
+            --data "token=${{ secrets.TRELLO_TOKEN }}" \
+            --data-urlencode "text=🚀 Tâche terminée automatiquement via commit : ${{ github.event.head_commit.message }}"
