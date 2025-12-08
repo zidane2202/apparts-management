@@ -19,7 +19,7 @@ jobs:
           echo "Found Card ID: $ID"
           echo "card_id=$ID" >> $GITHUB_OUTPUT
 
-      # 2. On déplace la carte vers la colonne Terminé
+      # 2. On déplace la carte vers la colonne Terminé ET on la marque comme accomplie
       - name: Move Card to Done
         if: steps.extract.outputs.card_id != ''
         run: |
@@ -28,7 +28,8 @@ jobs:
             --header 'Accept: application/json' \
             --data "key=${{ secrets.TRELLO_API_KEY }}" \
             --data "token=${{ secrets.TRELLO_TOKEN }}" \
-            --data "idList=${{ secrets.TRELLO_LIST_DONE }}"
+            --data "idList=${{ secrets.TRELLO_LIST_DONE }}" \
+            --data "dueComplete=true"
 
       # 3. On ajoute un petit commentaire automatique
       - name: Add Comment
