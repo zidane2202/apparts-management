@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const chatRoutes = require('./src/routes/chatRoutes'); // <--- AJOUT 1
+const chatRoutes = require('./src/routes/chatRoutes'); 
 
 const app = express();
 
